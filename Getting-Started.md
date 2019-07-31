@@ -193,7 +193,7 @@ discountOffered = "The user is not eligible for any discount.";
 });
 ```
 
-#### How to use Rules Engine.
+### How to use Rules Engine
 1.	Install latest version of RulesEngine NuGet Package in the project you want to refer to. 
 2.	Initiate the instance of Rules Engine as mentioned in [Initiating the Rules Engine](#initiating-the-rules-engine).
 3.	Once done, the rules can be executed using any of the overloaded methods as explained in [IRulesEngine](#irulesengine) section. It returns the list of [RuleResultTree](#ruleresulttree) which can be used in any way the user wants to. 
