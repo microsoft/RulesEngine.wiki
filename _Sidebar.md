@@ -21,3 +21,11 @@
     * [Initiating the Rules Engine](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#initiating-the-rules-engine)
     * [Success/Failure](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#successfailure)
   * [How to use Rules Engine](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#how-to-use-rules-engine) 
+
+[Use Case](https://github.com/microsoft/RulesEngine/wiki/Use-Case)
+* [Use Case](https://github.com/microsoft/RulesEngine/wiki/Use-Case#use-case)
+  * [Rules](https://github.com/microsoft/RulesEngine/wiki/Use-Case#rules)
+  * [Inputs](https://github.com/microsoft/RulesEngine/wiki/Use-Case#inputs)
+    * [User Basic Info](https://github.com/microsoft/RulesEngine/wiki/Use-Case#user-basic-info)
+    * [Users Order Information](https://github.com/microsoft/RulesEngine/wiki/Use-Case#users-order-information)
+    * [Users Telemetry Information](https://github.com/microsoft/RulesEngine/wiki/Use-Case#users-telemetry-information)
