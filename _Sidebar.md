@@ -1,4 +1,7 @@
 [Home](https://github.com/microsoft/RulesEngine/wiki)
+* [Welcome](https://github.com/microsoft/RulesEngine/wiki#welcome)
+* [About](https://github.com/microsoft/RulesEngine/wiki#about)
+* [Contributing](https://github.com/microsoft/RulesEngine/wiki#contributing)
 
 [Introduction](https://github.com/microsoft/RulesEngine/wiki/Introduction)
 * [What is the Rules Engine](https://github.com/microsoft/RulesEngine/wiki/Introduction#what-is-the-rules-engine)
