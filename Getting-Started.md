@@ -104,7 +104,7 @@ And this can be then used in lambda expression in a very simple manner like this
 ```
 
 #### RuleParameter
-This is a model class for custom inputs which can be seen in the RuleParameter Class. This type is present to add another layer of customization to the rules. 
+This is a model class for custom inputs which can be seen in the [RuleParameter Class](https://github.com/microsoft/RulesEngine/blob/master/src/RulesEngine/RulesEngine/Models/RuleParameter.cs). This type is present to add another layer of customization to the rules. 
 
 For example, the rules present in the example mentioned in the [Rules Schema](#rules-schema) section are using 3 different inputs for each run. The inputs are of different types as mentioned in the [Use Case]((https://github.com/microsoft/RulesEngine/wiki/Use-Case)) and is coming from different sources. Now, in rules we had to use input1, input2 and input3 to target data coming from the basic info, order info and telemetry info, respectively. 
 
@@ -112,7 +112,7 @@ For example, the rules present in the example mentioned in the [Rules Schema](#r
 With RuleParameter class, we can give context specific names to the rules in the list of rules instead of input1, input2 and input3. 
 
 #### RuleResultTree
-This model is the output of the Rules Engine. Once the execution of the Rules Engine is completed and the Engine has gone through all the rules, a list of this type is returned. What this model include is – 
+[This model](https://github.com/microsoft/RulesEngine/blob/master/src/RulesEngine/RulesEngine/Models/RuleResultTree.cs) is the output of the Rules Engine. Once the execution of the Rules Engine is completed and the Engine has gone through all the rules, a list of this type is returned. What this model include is – 
 ##### Rule
 This is the rule that is currently being referred. It is of a custom model type and has information of that rule which ran on the input. 
 ##### IsSuccess
