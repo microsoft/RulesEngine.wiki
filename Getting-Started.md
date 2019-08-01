@@ -1,7 +1,7 @@
 ## Getting Started with Rules Engine
 RulesEngine is a NuGet Package for abstracting rules and running the Rules Engine.
 
-To get the latest version of the RulesEngine NuGet Package, visit RulesEngine on NuGet.org.
+To get the latest version of the RulesEngine NuGet Package, visit RulesEngine on [NuGet.org](https://www.nuget.org/).
 
 ### Publicly accessible interfaces, models, methods and schemas
 As with any library/package there are public interfaces with which we interact with that library/packages. There are a few public interfaces in this package as well. The interface which will be used to access this package is [IRulesEngine](#irulesengine), with four overloaded methods for executing rules. To understand the methods, we need to go through some of the models/schemas first. 
