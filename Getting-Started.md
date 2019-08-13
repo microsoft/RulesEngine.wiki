@@ -1,7 +1,5 @@
 ## Getting Started with Rules Engine
-RulesEngine is a NuGet Package for abstracting rules and running the Rules Engine.
-
-To get the latest version of the RulesEngine NuGet Package, visit RulesEngine on [NuGet.org](https://www.nuget.org/).
+RulesEngine is a library for abstracting rules and running the Rules Engine.
 
 ### Publicly accessible interfaces, models, methods and schemas
 As with any library/package there are public interfaces with which we interact with that library/packages. There are a few public interfaces in this package as well. The interface which will be used to access this package is [IRulesEngine](#irulesengine), with four overloaded methods for executing rules. To understand the methods, we need to go through some of the models/schemas first. 
@@ -195,7 +193,7 @@ discountOffered = "The user is not eligible for any discount.";
 ```
 
 ### How to use Rules Engine
-1.	Install latest version of RulesEngine NuGet Package in the project you want to refer to. 
+1.	Clone this project and refer it as class library in the project you want to refer to. 
 2.	Initiate the instance of Rules Engine as mentioned in [Initiating the Rules Engine](#initiating-the-rules-engine).
 3.	Once done, the rules can be executed using any of the overloaded methods as explained in [IRulesEngine](#irulesengine) section. It returns the list of [RuleResultTree](#ruleresulttree) which can be used in any way the user wants to. 
 4.	The success or failure events can be defined as explained in the [Success/Failure](#successfailure) section. 
