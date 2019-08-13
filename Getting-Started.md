@@ -62,7 +62,8 @@ Rules schema is available in the [schema file](https://github.com/microsoft/Rule
 ]
 ```
 
-This workflow rules showcased in the above json is of a sample [Use Case](https://github.com/microsoft/RulesEngine/wiki/Use-Case) which is going to be used to explain the library.
+This workflow rules showcased in the above json is of a sample [Use Case](https://github.com/microsoft/RulesEngine/wiki/Use-Case) which is going to be used to explain the library. 
+Demo App for the given use case is available at [this location](https://github.com/microsoft/RulesEngine/tree/master/demo).
 #### Logger
 Another public interface for custom logging is ILogger. This interface is not implemented and looks for custom implementation of the user who wants to use it. The methods available for this interface are – 
 ```c# 
