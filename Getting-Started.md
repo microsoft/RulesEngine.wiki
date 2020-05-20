@@ -102,6 +102,15 @@ And this can be then used in lambda expression in a very simple manner like this
 "Expression": "Utils.CheckContains(input1.country, \"india,usa,canada,France\") == true"
 ```
 
+To use the custom class when evaluating the rules:
+
+1. Register the class
+2. Then pass settings through rules engine
+```csharp
+var reSettingsWithCustomTypes = new ReSettings { CustomTypes = new Type[] { typeof(Utils) } };
+new RulesEngine.RulesEngine(workflowRules.ToArray(), null, reSettingsWithCustomTypes);
+```
+
 #### RuleParameter
 This is a model class for custom inputs which can be seen in the [RuleParameter Class](https://github.com/microsoft/RulesEngine/blob/master/src/RulesEngine/RulesEngine/Models/RuleParameter.cs). This type is present to add another layer of customization to the rules. 
 
