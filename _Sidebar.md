@@ -18,6 +18,7 @@
     * [Rules Schema](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#rules-schema)
     * [Logger](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#logger)
     * [ReSettings](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#resettings)
+    * [LocalParams](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#defining-local-params)
     * [RuleParameter](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#ruleparameter)
     * [RuleResultTree](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#ruleresulttree)
     * [IRulesEngine](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#irulesengine)
