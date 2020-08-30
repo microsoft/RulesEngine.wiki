@@ -119,6 +119,36 @@ For example, the rules present in the example mentioned in the [Rules Schema](#r
 
 With RuleParameter class, we can give context specific names to the rules in the list of rules instead of input1, input2 and input3. 
 
+#### Defining local params
+
+Rules Engine has a param (like ‘var’ in c#) feature support now, it makes authoring and troubleshooting of issues very easy. Now you can breakdown your bigger statements into smaller logical expressions as parameters within a rule definition.
+
+Below is an example of a complex rule which can be authored easily using logical intermediate parameters and can be used to write the final rule expression to return a binary value. Sample rule requirement here is to provide access to a user only when user has completed some mandatory trainings or the user is accessing the site it from a secure domain. 
+
+```
+{
+        "name": "allow_access_if_all_mandatory_trainings_are_done_or_access_isSecure",
+        "errorMessage": "Please complete all your training(s) to get access to this content or access it from a secure domain/location.",
+        "errorType": "Error",
+        "localParams": [
+          {
+            "name": "completedSecurityTrainings",
+            "expression": "MasterSecurityComplainceTrainings.Where(Status.Equals(\"Completed\", StringComparison.InvariantCultureIgnoreCase))"
+          },
+          {
+            "name": "completedProjectTrainings",
+            "expression": "MasterProjectComplainceTrainings.Where(Status.Equals(\"Completed\", StringComparison.InvariantCultureIgnoreCase))"
+          },
+          {
+            "name": "isRequestAccessSecured",
+            "expression": "UserRequestDetails.Location.Country == \"India\" ? ((UserRequestDetails.Location.City == \"Bangalore\" && UserRequestDetails.Domain=\"xxxx\")? true : false):false"
+          }
+        ],
+        "expression": "(completedSecurityTrainings.Any() && completedProjectTrainings.Any()) || isRequestAccessSecured "
+      }
+ ```
+
+
 #### RuleResultTree
 [This model](https://github.com/microsoft/RulesEngine/blob/master/src/RulesEngine/RulesEngine/Models/RuleResultTree.cs) is the output of the Rules Engine. Once the execution of the Rules Engine is completed and the Engine has gone through all the rules, a list of this type is returned. What this model include is – 
 ##### Rule
