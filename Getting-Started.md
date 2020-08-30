@@ -119,7 +119,7 @@ For example, the rules present in the example mentioned in the [Rules Schema](#r
 
 With RuleParameter class, we can give context specific names to the rules in the list of rules instead of input1, input2 and input3. 
 
-#### Defining local params
+#### LocalParams
 
 Rules Engine has a param (like ‘var’ in c#) feature support now, it makes authoring and troubleshooting of issues very easy. Now you can breakdown your bigger statements into smaller logical expressions as parameters within a rule definition.
 
