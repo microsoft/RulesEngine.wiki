@@ -44,3 +44,62 @@ Call `ExecuteActionWorkflowAsync` with the workflowName, ruleName and ruleParame
    var result = await rulesEngine.ExecuteActionWorkflowAsync("inputWorkflow","GiveDiscount10Percent",ruleParameters);
    Console.WriteLine(result.Output); //result.Output contains the evaluated value of the action
 ```
+
+
+### EvaluateRule
+This action can be used for Rule chaining.It executes another rule with the help of RulesEngine and its corresponding actions and returns its output
+#### Usage
+Define OnSuccess or OnFailure Action for your Rule:
+```jsonc
+{
+  "WorkflowName": "inputWorkflow",
+  "Rules": [
+    {
+        "RuleName": "GiveDiscount20Percent",
+        "SuccessEvent": "20",
+        "ErrorMessage": "One or more adjust rules failed.",
+        "ErrorType": "Error",
+        "RuleExpressionType": "LambdaExpression",
+        "Expression": "input1.couy == \"india\" AND input1.loyalityFactor <= 5 AND input1.totalPurchasesToDate >= 20000",
+        "Actions": {
+           "OnSuccess": {
+              "Name": "OutputExpression",  //Name of action you want to call
+              "Context": {  //This is passed to the action as action context
+                 "Expression": "input1.TotalBilled * 0.8"
+              }
+           },
+           "OnFailure": { // This will execute if the Rule evaluates to failure
+               "Name": "EvaluateRule",
+               "Context": {
+                   "WorkflowName": "inputWorkflow",
+                   "ruleName": "GiveDiscount10Percent"
+               }
+           }
+        }
+    },
+    {
+      "RuleName": "GiveDiscount10Percent",
+      "SuccessEvent": "10",
+      "ErrorMessage": "One or more adjust rules failed.",
+      "ErrorType": "Error",
+      "RuleExpressionType": "LambdaExpression",
+      "Expression": "input1.couy == \"india\" AND input1.loyalityFactor <= 2 AND input1.totalPurchasesToDate >= 5000 AND input2.totalOrders > 2 AND input2.noOfVisitsPerMonth > 2",
+      "Actions": {
+         "OnSuccess": {
+            "Name": "OutputExpression",  //Name of action you want to call
+            "Context": {  //This is passed to the action as action context
+               "Expression": "input1.TotalBilled * 0.9"
+            }
+         }
+      }
+    }
+  ]
+}
+```
+Call `ExecuteActionWorkflowAsync` with the workflowName, ruleName and ruleParameters
+```c#
+   var result = await rulesEngine.ExecuteActionWorkflowAsync("inputWorkflow","GiveDiscount20Percent",ruleParameters);
+   Console.WriteLine(result.Output); //result.Output contains the evaluated value of the action
+```
+
+In the above scenario if `GiveDiscount20Percent` succeeds, it will return 20 percent discount in output. If it fails, `EvaluateRule` action will call `GiveDiscount10Percent` internally and if it succeeds, it will return 10 percent discount in output.
