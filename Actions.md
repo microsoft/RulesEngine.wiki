@@ -75,7 +75,7 @@ Actions can have async code as well
         {
             var customInput = context.GetContext<string>("customContextInput");
             //Add your custom logic here
-            return await MyCustomLogicAsyc();
+            return await MyCustomLogicAsync();
         }
 ```
 2. Register them in ReSettings and pass it to RulesEngine
