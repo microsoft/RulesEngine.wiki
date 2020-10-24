@@ -45,5 +45,70 @@ Call `ExecuteAllRulesAsync` with the workflowName, ruleName and ruleParameters
 RulesEngine allows registering custom actions which can be used in the rules workflow.
 
 ### Steps to use a custom Action
-- Create a class which extends `ActionBase` class and implement the run method
+1. Create a class which extends `ActionBase` class and implement the run method
+```c#
+ public class MyCustomAction: ActionBase
+    {
+     
+        public MyCustomAction(SomeInput someInput)
+        {
+            ....
+        }
 
+        public override ValueTask<object> Run(ActionContext context, RuleParameter[] ruleParameters)
+        {
+            var customInput = context.GetContext<string>("customContextInput");
+            //Add your custom logic here and return a ValueTask
+        }
+```
+Actions can have async code as well
+```c#
+ public class MyCustomAction: ActionBase
+    {
+     
+        public MyCustomAction(SomeInput someInput)
+        {
+            ....
+        }
+
+        public override async ValueTask<object> Run(ActionContext context, RuleParameter[] ruleParameters)
+        {
+            var customInput = context.GetContext<string>("customContextInput");
+            //Add your custom logic here
+            return await MyCustomLogicAsyc();
+        }
+```
+2. Register them in ReSettings and pass it to RulesEngine
+```c#
+   var reSettings = new ReSettings{
+                        CustomActions = new Dictionary<string, Func<ActionBase>>{
+                                             {"MyCustomAction", () => new MyCustomAction(someInput) }
+                                         }
+                     };
+
+   var re = new RulesEngine(workflowRules,logger,reSettings);
+```
+3. You can now use the name you registered in the Rules json in success or failure actions
+```jsonc
+{
+  "WorkflowName": "inputWorkflow",
+  "Rules": [
+    {
+      "RuleName": "GiveDiscount10Percent",
+      "SuccessEvent": "10",
+      "ErrorMessage": "One or more adjust rules failed.",
+      "ErrorType": "Error",
+      "RuleExpressionType": "LambdaExpression",
+      "Expression": "input1.couy == \"india\" AND input1.loyalityFactor <= 2 AND input1.totalPurchasesToDate >= 5000 AND input2.totalOrders > 2 AND input2.noOfVisitsPerMonth > 2",
+      "Actions": {
+         "OnSuccess": {
+            "Name": "MyCustomAction",  //Name context
+            "Context": {  //This is passed to the action as action context
+               "customContextInput": "input1.TotalBilled * 0.9"
+            }
+         }
+      }
+    }
+  ]
+}
+```
