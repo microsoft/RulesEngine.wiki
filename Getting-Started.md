@@ -62,13 +62,7 @@ Rules schema is available in the [schema file](https://github.com/microsoft/Rule
 
 This workflow rules showcased in the above json is of a sample [Use Case](https://github.com/microsoft/RulesEngine/wiki/Use-Case) which is going to be used to explain the library. 
 Demo App for the given use case is available at [this location](https://github.com/microsoft/RulesEngine/tree/main/demo).
-#### Logger
-Another public interface for custom logging is ILogger. This interface is not implemented and looks for custom implementation of the user who wants to use it. The methods available for this interface are – 
-```c# 
-void LogTrace(string msg);
-void LogError(Exception ex);
-```
-These methods can be implemented in any logging mechanism that is expected and its instance can be injected into the Rules Engine as shown in [Initiating the Rules Engine](#initiating-the-rules-engine).
+
 #### ReSettings
 This model is a list of custom types. 
 While, lambda expressions are quite powerful, there is a limit to what they can do because of the fact that the methods that a lambda expression can do are limited to [System namespace](https://docs.microsoft.com/en-us/dotnet/api/system) of [.Net framework](https://docs.microsoft.com/en-us/dotnet/framework/). 
@@ -195,12 +189,11 @@ In the fourth definition –
 #### Initiating the Rules Engine
 To initiate the Rules Engine instance to be used for executing rules, the workflow rules need to be injected into the library. The two different definitions of constructors are – 
 ```c#
-public RulesEngine(string[] jsonConfig, ILogger logger, ReSettings reSettings = null) 
-public RulesEngine(WorkflowRules[] workflowRules, ILogger logger, ReSettings reSettings = null)
+public RulesEngine(string[] jsonConfig,ReSettings reSettings = null) 
+public RulesEngine(WorkflowRules[] workflowRules, ReSettings reSettings = null)
 ```
 Here, 
 * jsonConfig is the list of serialized json strings following the schema mentioned in [Rules Schema](#rules-schema).
-* logger is an instance of the logger created by you, following the information given in [Logger](#logger).
 * reSettings is list of custom types as mention in [ReSettings](#resettings).
 * workflowRules is a list of objects of type WorkflowRules which is mentioned in the [Rules Schema](#rules-schema).
 
