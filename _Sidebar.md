@@ -16,7 +16,6 @@
   * [Publicly accessible interfaces, models, methods and schemas](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#publicly-accessible-interfaces-models-methods-and-schemas) 
     * [Rules](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#rules)
     * [Rules Schema](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#rules-schema)
-    * [Logger](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#logger)
     * [ReSettings](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#resettings)
     * [LocalParams](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#localparams)
     * [RuleParameter](https://github.com/microsoft/RulesEngine/wiki/Getting-Started#ruleparameter)
